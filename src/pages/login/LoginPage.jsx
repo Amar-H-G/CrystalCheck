@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import {
-  Sparkles,
   ShieldCheck,
   TrendingUp,
   HeartHandshake,
 } from 'lucide-react';
+import { BrandLogo } from '../../components/common/BrandLogo';
 import { ManagerLoginCard } from '../../components/login/ManagerLoginCard';
 import { EmployeeLoginCard } from '../../components/login/EmployeeLoginCard';
 
@@ -26,14 +26,14 @@ export function LoginPage({
     <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-crystal-50/40 flex flex-col justify-center py-10 px-4 sm:px-6 lg:px-8">
       <div className="mx-auto w-full max-w-4xl">
         <div className="text-center mb-8 sm:mb-10">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-crystal-600 to-indigo-600 text-white shadow-elevated">
-            <Sparkles className="h-6 w-6" />
+          <div className="flex justify-center mb-4">
+            <BrandLogo iconOnly size="lg" />
           </div>
           <div className="inline-flex items-center gap-2 rounded-full border border-crystal-200 bg-crystal-50 px-3 py-1 text-xs font-semibold text-crystal-800 mb-3">
             Crystal Group · Internal Performance Workspace
           </div>
           <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-slate-900">
-            Crystal People <span className="text-crystal-600">(Lite)</span>
+            Crystal People <span className="text-sky-600">(Lite)</span>
           </h1>
           <p className="mt-2.5 mx-auto max-w-2xl text-sm sm:text-base text-slate-600">
             Thoughtful monthly check-ins for our 20-person team—combining structured 1–5 scoring, constructive AI feedback coaching, and supportive growth insights.

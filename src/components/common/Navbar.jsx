@@ -7,6 +7,7 @@ import {
   HardDrive,
 } from 'lucide-react';
 import { getInitials } from '../../utils/reviews/scoreUtils';
+import { BrandLogo } from './BrandLogo';
 
 /**
  * Top application bar with role switcher, employee demo selector, and storage badge.
@@ -27,24 +28,7 @@ export function Navbar({
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex min-h-[64px] flex-wrap items-center justify-between gap-3 py-2.5">
           {/* Brand */}
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-crystal-600 to-indigo-600 text-white shadow-sm">
-              <Sparkles className="h-4 w-4" />
-            </div>
-            <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <span className="text-sm sm:text-base font-bold tracking-tight text-slate-900 truncate">
-                  Crystal People
-                </span>
-                <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-600">
-                  Lite
-                </span>
-              </div>
-              <p className="hidden sm:block text-xs text-slate-500 truncate">
-                Monthly Performance Check-Ins · 20-Person Team
-              </p>
-            </div>
-          </div>
+          <BrandLogo size="md" showSubtitle />
 
           {/* Center Role Segmented Control */}
           <div className="flex items-center rounded-xl bg-slate-100 p-1 border border-slate-200/60">
