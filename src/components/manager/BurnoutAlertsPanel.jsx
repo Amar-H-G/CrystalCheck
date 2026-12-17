@@ -26,7 +26,7 @@ export function BurnoutAlertsPanel({
   onSelectForReview,
 }) {
   return (
-    <section className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-card">
+    <section className="saas-card p-5 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4 mb-4">
         <div className="flex items-start gap-3">
           <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-50 border border-amber-200/70 text-amber-700">
@@ -80,7 +80,7 @@ export function BurnoutAlertsPanel({
           </p>
         </div>
       ) : (
-        <div className="space-y-3.5">
+        <div className="max-h-[560px] overflow-y-auto pr-1 custom-scrollbar space-y-3.5">
           {signals.map((signal) => {
             const nudge =
               nudgesByEmployeeId[signal.employeeId] || signal.defaultNudge;

@@ -77,12 +77,20 @@ export async function generateEmployeeGrowthPlan({ employee, reviews }) {
       error: null,
     };
   } catch (err) {
+    const isJsonIssue =
+      err.code === 'JSON_GENERATION_FAILED' ||
+      err.code === 'JSON_PARSE_FAILED' ||
+      err.code === 'EMPTY_RESPONSE' ||
+      /json/i.test(err.message || '');
+
     return {
       plan: fallbackPlan,
       usedFallback: true,
       error:
         err.code === 'GROQ_NOT_CONFIGURED'
           ? 'Groq API key not set — showing local trend summary. Add VITE_GROQ_API_KEY in .env for AI coaching.'
+          : isJsonIssue
+          ? null
           : err.message,
     };
   }

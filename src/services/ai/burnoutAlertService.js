@@ -31,7 +31,7 @@ export async function synthesizeBurnoutNudges(signals = []) {
 
     const content = await callGroqChat({
       temperature: 0.35,
-      maxTokens: 800,
+      maxTokens: 1100,
       jsonMode: true,
       messages: [
         {
@@ -40,7 +40,7 @@ export async function synthesizeBurnoutNudges(signals = []) {
             'You are an organizational psychologist assisting an engineering/team manager at Crystal Group. ' +
             'Given detected multi-month performance/attendance anomaly signals, craft empathetic, non-alarmist, supportive 1:1 check-in nudges. ' +
             'Never diagnose medical burnout or make punitive assumptions—focus on workload balance, clarity, blockers, and care. ' +
-            'Return strict JSON with key "nudges", an object keyed by employeeId where each value has: ' +
+            'Respond ONLY with a valid JSON object having key "nudges", mapped by employeeId where each entry has: ' +
             '"nudgeTitle" (3-6 words), "supportiveMessage" (2 concise sentences referencing observed pattern), and "suggestedQuestion" (1 open, caring 1:1 starter question).',
         },
         {
@@ -51,26 +51,42 @@ export async function synthesizeBurnoutNudges(signals = []) {
     });
 
     const parsed = safeParseJson(content);
-    const aiNudges = parsed?.nudges || {};
+    const aiNudges = parsed?.nudges && typeof parsed.nudges === 'object' ? parsed.nudges : {};
     const merged = { ...fallbackMap };
+    let aiMatchedCount = 0;
+
     Object.keys(aiNudges).forEach((empId) => {
-      if (aiNudges[empId]?.supportiveMessage) {
-        merged[empId] = aiNudges[empId];
+      const candidate = aiNudges[empId];
+      if (candidate && typeof candidate.supportiveMessage === 'string' && candidate.supportiveMessage.trim()) {
+        merged[empId] = {
+          nudgeTitle: candidate.nudgeTitle || fallbackMap[empId]?.nudgeTitle || 'Supportive 1:1 check-in',
+          supportiveMessage: candidate.supportiveMessage.trim(),
+          suggestedQuestion: candidate.suggestedQuestion || fallbackMap[empId]?.suggestedQuestion || '',
+        };
+        aiMatchedCount += 1;
       }
     });
 
     return {
       nudgesByEmployeeId: merged,
-      usedFallback: false,
+      usedFallback: aiMatchedCount === 0,
       error: null,
     };
   } catch (err) {
+    const isJsonOrFormatIssue =
+      err.code === 'JSON_GENERATION_FAILED' ||
+      err.code === 'JSON_PARSE_FAILED' ||
+      err.code === 'EMPTY_RESPONSE' ||
+      /json/i.test(err.message || '');
+
     return {
       nudgesByEmployeeId: fallbackMap,
       usedFallback: true,
       error:
         err.code === 'GROQ_NOT_CONFIGURED'
           ? 'Groq API key not set — showing rule-based supportive nudges. Add VITE_GROQ_API_KEY in .env for AI synthesis.'
+          : isJsonOrFormatIssue
+          ? null
           : err.message,
     };
   }

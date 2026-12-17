@@ -81,64 +81,74 @@ export function ManagerDashboardPage({
         </span>
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-card">
+      {/* 4-column equal-height KPI grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="saas-kpi">
           <div className="flex items-center justify-between text-xs font-medium text-slate-500">
             <span>Team Members</span>
-            <Users className="h-4 w-4 text-crystal-600" />
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-crystal-50 text-crystal-600">
+              <Users className="h-4 w-4" />
+            </span>
           </div>
-          <div className="mt-2 text-2xl font-bold text-slate-900 tabular-nums">
+          <div className="mt-3 text-2xl font-bold tracking-tight text-slate-900 tabular-nums">
             {stats.teamSize}
           </div>
-          <p className="mt-0.5 text-[11px] text-slate-400">Across 4 departments</p>
+          <p className="mt-1 text-xs text-slate-400">Across 4 departments</p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-card">
+        <div className="saas-kpi">
           <div className="flex items-center justify-between text-xs font-medium text-slate-500">
             <span>{formatMonthShort(currentMonth)} Coverage</span>
-            <CheckSquare className="h-4 w-4 text-emerald-600" />
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+              <CheckSquare className="h-4 w-4" />
+            </span>
           </div>
-          <div className="mt-2 text-2xl font-bold text-slate-900 tabular-nums">
+          <div className="mt-3 text-2xl font-bold tracking-tight text-slate-900 tabular-nums">
             {stats.reviewedThisMonth}
             <span className="text-sm font-medium text-slate-400">
               /{stats.teamSize}
             </span>
           </div>
-          <p className="mt-0.5 text-[11px] text-slate-400">
+          <p className="mt-1 text-xs text-slate-400">
             Check-ins logged this month
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-card">
+        <div className="saas-kpi">
           <div className="flex items-center justify-between text-xs font-medium text-slate-500">
             <span>Overall Team Avg</span>
-            <BarChart3 className="h-4 w-4 text-indigo-600" />
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
+              <BarChart3 className="h-4 w-4" />
+            </span>
           </div>
-          <div className="mt-2 text-2xl font-bold text-slate-900 tabular-nums">
+          <div className="mt-3 text-2xl font-bold tracking-tight text-slate-900 tabular-nums">
             {stats.teamAvg}
             <span className="text-sm font-medium text-slate-400"> / 5</span>
           </div>
-          <p className="mt-0.5 text-[11px] text-slate-400">
+          <p className="mt-1 text-xs text-slate-400 tabular-nums">
             Across {reviews.length} total reviews
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-card">
+        <div className="saas-kpi">
           <div className="flex items-center justify-between text-xs font-medium text-slate-500">
             <span>Check-In Nudges</span>
-            <HeartHandshake className="h-4 w-4 text-amber-600" />
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
+              <HeartHandshake className="h-4 w-4" />
+            </span>
           </div>
-          <div className="mt-2 text-2xl font-bold text-slate-900 tabular-nums">
+          <div className="mt-3 text-2xl font-bold tracking-tight text-slate-900 tabular-nums">
             {stats.flaggedCount}
           </div>
-          <p className="mt-0.5 text-[11px] text-slate-400">
+          <p className="mt-1 text-xs text-slate-400">
             Trends worth a 1:1 chat
           </p>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-        <div className="xl:col-span-5">
+      {/* Balanced 6 / 6 primary workspace */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="lg:col-span-6">
           <ReviewForm
             employees={employees}
             reviews={reviews}
@@ -150,7 +160,7 @@ export function ManagerDashboardPage({
           />
         </div>
 
-        <div className="xl:col-span-7 space-y-6">
+        <div className="lg:col-span-6">
           <BurnoutAlertsPanel
             signals={burnoutAlerts.anomalySignals}
             nudgesByEmployeeId={burnoutAlerts.nudgesByEmployeeId}
@@ -162,16 +172,19 @@ export function ManagerDashboardPage({
             onOpenEmployeeTimeline={onOpenEmployeeTimeline}
             onSelectForReview={handleSelectForReview}
           />
-
-          <TeamOverviewTable
-            employees={employees}
-            departments={departments}
-            reviews={reviews}
-            selectedEmployeeId={selectedEmployeeId}
-            onSelectForReview={handleSelectForReview}
-            onOpenTimeline={onOpenEmployeeTimeline}
-          />
         </div>
+      </div>
+
+      {/* Full-width Team Directory below */}
+      <div className="mt-6">
+        <TeamOverviewTable
+          employees={employees}
+          departments={departments}
+          reviews={reviews}
+          selectedEmployeeId={selectedEmployeeId}
+          onSelectForReview={handleSelectForReview}
+          onOpenTimeline={onOpenEmployeeTimeline}
+        />
       </div>
     </div>
   );

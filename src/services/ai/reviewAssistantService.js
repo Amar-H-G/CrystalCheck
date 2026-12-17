@@ -69,6 +69,12 @@ export async function polishManagerReview({
       error: null,
     };
   } catch (err) {
+    const isJsonIssue =
+      err.code === 'JSON_GENERATION_FAILED' ||
+      err.code === 'JSON_PARSE_FAILED' ||
+      err.code === 'EMPTY_RESPONSE' ||
+      /json/i.test(err.message || '');
+
     return {
       polishedComment: fallbackDraft,
       improvements: [
@@ -79,6 +85,8 @@ export async function polishManagerReview({
       error:
         err.code === 'GROQ_NOT_CONFIGURED'
           ? 'Groq API key not set — showing local structured draft preview. Add VITE_GROQ_API_KEY in .env for live AI.'
+          : isJsonIssue
+          ? null
           : err.message,
     };
   }
