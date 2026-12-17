@@ -1,19 +1,15 @@
 import { AlertCircle, RefreshCw } from 'lucide-react';
-import { Navbar } from '../components/Navbar';
-import { SeedDataBanner } from '../components/SeedDataBanner';
-import { ManagerDashboardPage } from '../pages/ManagerDashboardPage';
-import { EmployeeTimelinePage } from '../pages/EmployeeTimelinePage';
+import { Navbar } from '../components/common/Navbar';
+import { SeedDataBanner } from '../components/common/SeedDataBanner';
+import { ManagerDashboardPage } from '../pages/manager/ManagerDashboardPage';
+import { EmployeeTimelinePage } from '../pages/employee/EmployeeTimelinePage';
+import { isGroqConfigured } from '../services/ai/groqClient';
 
 /**
  * Authenticated workspace shell handling navigation, data banners, loading states,
  * and role-based page rendering (Manager vs. Employee).
  */
-export function AppShell({
-  auth,
-  employeesHook,
-  reviewsHook,
-  aiInsights,
-}) {
+export function AppShell({ auth, employeesHook, reviewsHook }) {
   const {
     role,
     managerProfile,
@@ -37,6 +33,8 @@ export function AppShell({
     resetLocalData,
   } = reviewsHook;
 
+  const groqConfigured = isGroqConfigured();
+
   const handleOpenEmployeeTimeline = (employeeId) => {
     selectEmployee(employeeId);
     switchRole('employee');
@@ -54,7 +52,7 @@ export function AppShell({
         onSelectEmployee={selectEmployee}
         onSignOut={signOut}
         dataSource={dataSource}
-        groqConfigured={aiInsights.groqConfigured}
+        groqConfigured={groqConfigured}
       />
 
       <main className="flex-1 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
@@ -99,7 +97,6 @@ export function AppShell({
             reviews={reviews}
             onSubmitReview={submitReview}
             onOpenEmployeeTimeline={handleOpenEmployeeTimeline}
-            aiInsights={aiInsights}
           />
         ) : (
           <EmployeeTimelinePage
@@ -107,7 +104,6 @@ export function AppShell({
             activeEmployee={activeEmployee}
             onSelectEmployee={selectEmployee}
             reviews={reviews}
-            aiInsights={aiInsights}
           />
         )}
       </main>

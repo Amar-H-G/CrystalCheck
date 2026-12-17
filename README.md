@@ -26,44 +26,72 @@ It replaces heavy annual review forms with a fast, humane monthly rhythm: manage
 ```text
 ├── .env.example
 ├── supabase/
-│   └── schema.sql                 # PostgreSQL schema, indexes, & RLS notes
+│   └── schema.sql                           # PostgreSQL schema, indexes, & RLS notes
 ├── src/
 │   ├── app/
-│   │   ├── App.jsx                # Root state wiring (auth, employees, reviews, AI)
-│   │   └── AppShell.jsx           # Authenticated layout, banners, & role routing
+│   │   ├── App.jsx                          # Root state wiring (auth, employees, reviews)
+│   │   └── AppShell.jsx                     # Authenticated layout, banners, & role routing
 │   ├── pages/
-│   │   ├── LoginPage.jsx          # Manager & 20-employee demo role switcher
-│   │   ├── ManagerDashboardPage.jsx
-│   │   └── EmployeeTimelinePage.jsx
+│   │   ├── login/
+│   │   │   └── LoginPage.jsx                # Manager & 20-employee demo role switcher
+│   │   ├── manager/
+│   │   │   └── ManagerDashboardPage.jsx     # Manager workspace (check-in, nudges, directory)
+│   │   └── employee/
+│   │       └── EmployeeTimelinePage.jsx     # Personal timeline, charts, & growth plan
 │   ├── components/
-│   │   ├── AiFeedbackAssistant.jsx
-│   │   ├── BurnoutAlertsPanel.jsx
-│   │   ├── EmployeeTrendSummary.jsx
-│   │   ├── GrowthActionPlanCard.jsx
-│   │   ├── Navbar.jsx
-│   │   ├── ReviewForm.jsx
-│   │   ├── ScoreBadge.jsx
-│   │   ├── ScoreSelector.jsx
-│   │   ├── SeedDataBanner.jsx
-│   │   ├── TeamOverviewTable.jsx
-│   │   └── TimelineCard.jsx
+│   │   ├── common/
+│   │   │   ├── Navbar.jsx
+│   │   │   ├── ScoreBadge.jsx
+│   │   │   └── SeedDataBanner.jsx
+│   │   ├── login/
+│   │   │   ├── EmployeeLoginCard.jsx
+│   │   │   └── ManagerLoginCard.jsx
+│   │   ├── manager/
+│   │   │   ├── AiFeedbackAssistant.jsx
+│   │   │   ├── BurnoutAlertsPanel.jsx
+│   │   │   ├── ReviewForm.jsx
+│   │   │   ├── ScoreSelector.jsx
+│   │   │   └── TeamOverviewTable.jsx
+│   │   └── employee/
+│   │       ├── EmployeeTrendSummary.jsx
+│   │       ├── GrowthActionPlanCard.jsx
+│   │       └── TimelineCard.jsx
 │   ├── hooks/
-│   │   ├── useAiInsights.js       # Growth plan caching + burnout analysis state
-│   │   ├── useAuthRole.js         # Demo session & persona switcher
-│   │   ├── useEmployees.js        # 20-member directory helpers
-│   │   └── useReviews.js          # Supabase + local demo CRUD & seeding
+│   │   ├── common/
+│   │   │   ├── useAuthRole.js               # Demo session & persona switcher
+│   │   │   ├── useEmployees.js              # 20-member directory helpers
+│   │   │   └── useReviews.js                # Shared review query, upsert, & seeding state
+│   │   ├── manager/
+│   │   │   ├── useBurnoutAlerts.js          # Multi-month anomaly & AI nudge state
+│   │   │   ├── useReviewAssistant.js        # AI comment polishing state
+│   │   │   └── useReviewSubmission.js       # Check-in form state & validation
+│   │   └── employee/
+│   │       ├── useEmployeeTimeline.js       # Filtered/sorted employee timeline & metrics
+│   │       └── useGrowthActionPlan.js       # Growth plan generation & localStorage cache
 │   ├── services/
-│   │   ├── anomalyDetector.js     # Deterministic multi-month pattern detector
-│   │   ├── groqService.js         # Groq Chat Completions client & 3 AI prompts
-│   │   ├── reviewsApi.js          # Unified Supabase / localStorage persistence
-│   │   └── supabaseClient.js      # Configured Supabase client guard
+│   │   ├── common/
+│   │   │   ├── reviewsApi.js                # Base Supabase / localStorage persistence gateway
+│   │   │   └── supabaseClient.js            # Configured Supabase client guard
+│   │   ├── reviews/
+│   │   │   ├── reviewsService.js            # Review CRUD & record normalization
+│   │   │   └── seedService.js               # Demo roster & review seeding helpers
+│   │   └── ai/
+│   │       ├── anomalyDetector.js           # Deterministic multi-month pattern detector
+│   │       ├── burnoutAlertService.js       # Groq AI empathetic nudge synthesizer
+│   │       ├── groqClient.js                # Shared Groq Chat Completions client
+│   │       ├── growthPlanService.js         # Groq AI Growth & Action Plan generator
+│   │       └── reviewAssistantService.js    # Groq AI constructive review polisher
 │   ├── data/
-│   │   ├── teamMembers.js         # 20 Crystal Group team members
-│   │   └── seedReviews.js         # Realistic multi-month demo check-ins
+│   │   ├── common/
+│   │   │   └── teamMembers.js               # 20 Crystal Group team members
+│   │   └── reviews/
+│   │       └── seedReviews.js               # Realistic multi-month demo check-ins
 │   └── utils/
-│       ├── dateUtils.js           # Month formatting & sorting
-│       ├── scoreUtils.js          # Averages, trends, & tone mapping
-│       └── validation.js          # Check-in form validation
+│       ├── common/
+│       │   └── dateUtils.js                 # Month formatting & sorting
+│       └── reviews/
+│           ├── scoreUtils.js                # Averages, trends, & tone mapping
+│           └── validation.js                # Check-in form validation
 ```
 
 ---

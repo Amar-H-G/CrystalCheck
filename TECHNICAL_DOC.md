@@ -16,10 +16,11 @@ Crystal People (Lite) is a client-rendered single-page application (**React 18 +
                                                            +---------------------------+
 ```
 
-**Separation of Concerns:**
-- **UI & Pages (`src/pages`, `src/components`)** remain stateless presentation/interaction layers.
-- **Custom Hooks (`src/hooks`)** coordinate session role switching (`useAuthRole`), directory lookup (`useEmployees`), optimistic review persistence (`useReviews`), and AI caching/orchestration (`useAiInsights`).
-- **Service Layer (`src/services`)** isolates external I/O (`supabaseClient.js`, `reviewsApi.js`, `groqService.js`) and deterministic analytics (`anomalyDetector.js`).
+**Separation of Concerns (Domain-Scoped Architecture):**
+- **Pages & Components (`src/pages/{login,manager,employee}`, `src/components/{common,login,manager,employee}`)** remain presentation/interaction layers scoped by role.
+- **Custom Hooks (`src/hooks/{common,manager,employee}`)** encapsulate shared auth/roster/reviews state (`useAuthRole`, `useEmployees`, `useReviews`), manager workflows (`useReviewSubmission`, `useReviewAssistant`, `useBurnoutAlerts`), and employee workflows (`useEmployeeTimeline`, `useGrowthActionPlan`).
+- **Service Layer (`src/services/{common,reviews,ai}`)** separates base persistence (`supabaseClient.js`, `reviewsApi.js`), review CRUD & seeding (`reviewsService.js`, `seedService.js`), and Groq AI features (`groqClient.js`, `reviewAssistantService.js`, `growthPlanService.js`, `anomalyDetector.js`, `burnoutAlertService.js`).
+- **Data & Utils (`src/data/{common,reviews}`, `src/utils/{common,reviews}`)** keep domain fixtures and pure helpers cleanly separated.
 
 ---
 
@@ -27,7 +28,7 @@ Crystal People (Lite) is a client-rendered single-page application (**React 18 +
 - **`public.monthly_reviews`**: Stores one row per `(employee_id, review_month)` enforced by a unique index (`idx_monthly_reviews_employee_month`), enabling idempotent upserts when a manager revisits a month.
   - Columns: `id` (UUID PK), `employee_id`, `employee_name`, `employee_role`, `review_month` (`YYYY-MM` regex check), `output_quality` (`1–5`), `attendance` (`1–5`), `teamwork` (`1–5`), `comment`, `ai_polished_comment`, `reviewer_name`, `created_at`, `updated_at`.
   - Secondary indexes on `(review_month DESC)` and `(employee_id, review_month DESC)` accelerate Manager Coverage queries and Employee Timeline loads.
-- **`public.employees`**: Optional directory table synced during one-click seeding alongside the bundled 20-person roster in `src/data/teamMembers.js`.
+- **`public.employees`**: Optional directory table synced during one-click seeding alongside the bundled 20-person roster in `src/data/common/teamMembers.js`.
 - **RLS Posture**: Prototype enables RLS with permissive `anon, authenticated` policies so evaluators can run and seed immediately; production deployment swaps these for JWT role/UID checks.
 
 ---
@@ -41,9 +42,9 @@ Crystal People (Lite) is a client-rendered single-page application (**React 18 +
 
 ## 4. Groq AI Workflow & Prompt Design
 All three integrations use structured JSON mode (`response_format: { type: 'json_object' }`) with low temperatures (`0.35–0.4`) for predictable, grounded output:
-1. **Manager's Review Assistant (`polishManagerReview`)**: Grounded strictly in the manager's draft notes and 1–5 scores. System prompt forbids inventing projects/events, removes vague or biased phrasing, calibrates tone to scores, and returns `{ polishedComment, improvements }` for editable preview before acceptance.
-2. **Employee Growth & Action Plan (`generateEmployeeGrowthPlan`)**: Receives up to 6 chronological reviews (`month`, 3 scores, `feedback`) and returns `{ headline, strengthsSummary, growthSummary, actionSteps[3], oneOnOneTopic }`. Cached in `localStorage` keyed by `employeeId::historySignature` to avoid redundant API calls until new check-in data arrives.
-3. **Anomaly / Burnout Alert (`anomalyDetector.js` + `synthesizeBurnoutNudges`)**: Uses a **two-stage hybrid design**. First, `anomalyDetector.js` deterministically detects consecutive declines, sharp single-month drops (`<= -2`), sustained low output (`<= 2` across 2+ months), and high-teamwork/low-output overload patterns. Only flagged signals are sent to Groq to craft empathetic, non-alarmist 1:1 nudges (`{ nudgeTitle, supportiveMessage, suggestedQuestion }`), eliminating numeric hallucinations.
+1. **Manager's Review Assistant (`src/services/ai/reviewAssistantService.js` → `polishManagerReview`)**: Grounded strictly in the manager's draft notes and 1–5 scores. System prompt forbids inventing projects/events, removes vague or biased phrasing, calibrates tone to scores, and returns `{ polishedComment, improvements }` for editable preview before acceptance.
+2. **Employee Growth & Action Plan (`src/services/ai/growthPlanService.js` → `generateEmployeeGrowthPlan`)**: Receives up to 6 chronological reviews (`month`, 3 scores, `feedback`) and returns `{ headline, strengthsSummary, growthSummary, actionSteps[3], oneOnOneTopic }`. Cached in `localStorage` via `useGrowthActionPlan.js` keyed by `employeeId::historySignature` to avoid redundant API calls until new check-in data arrives.
+3. **Anomaly / Burnout Alert (`src/services/ai/anomalyDetector.js` + `src/services/ai/burnoutAlertService.js`)**: Uses a **two-stage hybrid design**. First, `anomalyDetector.js` deterministically detects consecutive declines, sharp single-month drops (`<= -2`), sustained low output (`<= 2` across 2+ months), and high-teamwork/low-output overload patterns. Only flagged signals are sent to Groq (`synthesizeBurnoutNudges`) to craft empathetic, non-alarmist 1:1 nudges (`{ nudgeTitle, supportiveMessage, suggestedQuestion }`), eliminating numeric hallucinations.
 
 ---
 

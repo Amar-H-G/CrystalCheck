@@ -1,23 +1,17 @@
-import { useAuthRole } from '../hooks/useAuthRole';
-import { useEmployees } from '../hooks/useEmployees';
-import { useReviews } from '../hooks/useReviews';
-import { useAiInsights } from '../hooks/useAiInsights';
-import { LoginPage } from '../pages/LoginPage';
+import { useAuthRole } from '../hooks/common/useAuthRole';
+import { useEmployees } from '../hooks/common/useEmployees';
+import { useReviews } from '../hooks/common/useReviews';
+import { LoginPage } from '../pages/login/LoginPage';
 import { AppShell } from './AppShell';
 
 /**
  * Root application component connecting demo auth/role state,
- * 20-person team data, Supabase/local review persistence, and Groq AI insights.
+ * 20-person team data, and Supabase/local review persistence.
  */
 export function App() {
   const auth = useAuthRole();
   const employeesHook = useEmployees();
   const reviewsHook = useReviews();
-  const aiInsights = useAiInsights({
-    employees: employeesHook.employees,
-    reviews: reviewsHook.reviews,
-    activeEmployee: auth.activeEmployee,
-  });
 
   if (!auth.isAuthenticated) {
     return (
@@ -36,7 +30,6 @@ export function App() {
       auth={auth}
       employeesHook={employeesHook}
       reviewsHook={reviewsHook}
-      aiInsights={aiInsights}
     />
   );
 }
