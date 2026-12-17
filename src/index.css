@@ -3,12 +3,13 @@
 @tailwind utilities;
 
 @layer base {
-  html,
-  body {
-    overflow-x: hidden;
+  html {
+    /* Use clip instead of hidden so body doesn't become a scroll container and break sticky Navbar */
+    overflow-x: clip;
   }
 
   body {
+    margin: 0;
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
     background-color: #f8fafc;
   }
