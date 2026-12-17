@@ -95,3 +95,27 @@ export function sortReviewsDesc(reviews = []) {
 export function sortReviewsAsc(reviews = []) {
   return [...reviews].sort((a, b) => a.review_month.localeCompare(b.review_month));
 }
+
+/**
+ * Builds an ascending array of `count` consecutive 'YYYY-MM' months ending at `endYm`
+ * (defaults to the previous calendar month if `endYm` is not provided).
+ */
+export function getPreviousMonthsWindow(endYm, count = 5) {
+  let baseDate;
+  if (endYm && /^\d{4}-\d{2}$/.test(endYm)) {
+    const [year, month] = endYm.split('-').map(Number);
+    baseDate = new Date(year, month - 1, 1);
+  } else {
+    const now = new Date();
+    baseDate = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+  }
+
+  const months = [];
+  for (let i = count - 1; i >= 0; i -= 1) {
+    const d = new Date(baseDate.getFullYear(), baseDate.getMonth() - i, 1);
+    months.push(
+      `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`
+    );
+  }
+  return months;
+}

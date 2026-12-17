@@ -15,6 +15,15 @@ function buildSeedReviews() {
     // emp-01: Aarav Sharma (Overload / burnout signal)
     {
       employee_id: 'emp-01',
+      review_month: '2026-07',
+      output_quality: 5,
+      attendance: 5,
+      teamwork: 5,
+      comment: 'Strong architecture leadership on the payments queue and consistently clear sprint handoffs.',
+      ai_polished_comment: null,
+    },
+    {
+      employee_id: 'emp-01',
       review_month: '2026-08',
       output_quality: 5,
       attendance: 5,
@@ -51,6 +60,15 @@ function buildSeedReviews() {
     },
 
     // emp-02: Elena Rostova
+    {
+      employee_id: 'emp-02',
+      review_month: '2026-07',
+      output_quality: 3,
+      attendance: 4,
+      teamwork: 4,
+      comment: 'Established clean wireframe patterns for Q3 feature discovery.',
+      ai_polished_comment: null,
+    },
     {
       employee_id: 'emp-02',
       review_month: '2026-08',
@@ -147,6 +165,24 @@ function buildSeedReviews() {
     },
 
     // emp-05: Liam O'Connor
+    {
+      employee_id: 'emp-05',
+      review_month: '2026-07',
+      output_quality: 5,
+      attendance: 5,
+      teamwork: 4,
+      comment: 'Kept cluster uptime at 99.98% and documented incident runbooks cleanly.',
+      ai_polished_comment: null,
+    },
+    {
+      employee_id: 'emp-05',
+      review_month: '2026-08',
+      output_quality: 5,
+      attendance: 5,
+      teamwork: 5,
+      comment: 'Proactively paired with backend squads to streamline staging rollouts.',
+      ai_polished_comment: null,
+    },
     {
       employee_id: 'emp-05',
       review_month: '2026-09',
@@ -263,6 +299,24 @@ function buildSeedReviews() {
     },
 
     // emp-09: Noah Lindqvist
+    {
+      employee_id: 'emp-09',
+      review_month: '2026-07',
+      output_quality: 3,
+      attendance: 4,
+      teamwork: 4,
+      comment: 'Built initial regression checklist and helped triage QA backlog.',
+      ai_polished_comment: null,
+    },
+    {
+      employee_id: 'emp-09',
+      review_month: '2026-08',
+      output_quality: 3,
+      attendance: 4,
+      teamwork: 5,
+      comment: 'Reliable daily check-ins and supportive pairing during sprint demos.',
+      ai_polished_comment: null,
+    },
     {
       employee_id: 'emp-09',
       review_month: '2026-09',
