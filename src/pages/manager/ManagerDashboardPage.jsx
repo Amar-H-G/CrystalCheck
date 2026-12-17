@@ -146,9 +146,9 @@ export function ManagerDashboardPage({
         </div>
       </div>
 
-      {/* Balanced 6 / 6 primary workspace */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-6">
+      {/* Balanced 6 / 6 equal-height primary workspace */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:items-stretch">
+        <div className="lg:col-span-6 flex">
           <ReviewForm
             employees={employees}
             reviews={reviews}
@@ -160,7 +160,7 @@ export function ManagerDashboardPage({
           />
         </div>
 
-        <div className="lg:col-span-6">
+        <div className="lg:col-span-6 lg:relative min-h-[460px]">
           <BurnoutAlertsPanel
             signals={burnoutAlerts.anomalySignals}
             nudgesByEmployeeId={burnoutAlerts.nudgesByEmployeeId}

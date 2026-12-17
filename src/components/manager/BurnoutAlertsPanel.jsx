@@ -26,8 +26,8 @@ export function BurnoutAlertsPanel({
   onSelectForReview,
 }) {
   return (
-    <section className="saas-card p-5 sm:p-6">
-      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4 mb-4">
+    <section className="saas-card p-5 sm:p-6 flex flex-col lg:absolute lg:inset-0">
+      <div className="shrink-0 flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4 mb-4">
         <div className="flex items-start gap-3">
           <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-50 border border-amber-200/70 text-amber-700">
             <HeartHandshake className="h-4 w-4" />
@@ -63,14 +63,14 @@ export function BurnoutAlertsPanel({
       </div>
 
       {error && (
-        <div className="mb-4 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50/80 px-3 py-2.5 text-xs text-amber-900">
+        <div className="shrink-0 mb-4 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50/80 px-3 py-2.5 text-xs text-amber-900">
           <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-amber-600" />
           <span>{error}</span>
         </div>
       )}
 
       {signals.length === 0 ? (
-        <div className="rounded-xl border border-emerald-200/70 bg-emerald-50/50 p-5 text-center">
+        <div className="flex-1 flex flex-col items-center justify-center rounded-xl border border-emerald-200/70 bg-emerald-50/50 p-6 text-center">
           <CheckCircle2 className="mx-auto h-6 w-6 text-emerald-600 mb-2" />
           <p className="text-sm font-semibold text-slate-800">
             Steady trends across the team
@@ -80,7 +80,7 @@ export function BurnoutAlertsPanel({
           </p>
         </div>
       ) : (
-        <div className="max-h-[560px] overflow-y-auto pr-1 custom-scrollbar space-y-3.5">
+        <div className="flex-1 min-h-0 max-h-[540px] lg:max-h-none overflow-y-auto pr-1.5 custom-scrollbar space-y-3.5">
           {signals.map((signal) => {
             const nudge =
               nudgesByEmployeeId[signal.employeeId] || signal.defaultNudge;
@@ -187,6 +187,17 @@ export function BurnoutAlertsPanel({
               </article>
             );
           })}
+        </div>
+      )}
+
+      {signals.length > 0 && (
+        <div className="shrink-0 mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+          <span className="tabular-nums">
+            Showing {signals.length} {signals.length === 1 ? 'nudge' : 'nudges'} · Scroll to review all
+          </span>
+          <span className="font-medium text-slate-600">
+            {!usedFallback && groqConfigured ? 'Groq AI + Trend Rules' : 'Trend Rules Active'}
+          </span>
         </div>
       )}
     </section>

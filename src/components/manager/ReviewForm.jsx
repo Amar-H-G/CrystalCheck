@@ -45,7 +45,7 @@ export function ReviewForm({
   });
 
   return (
-    <section className="saas-card p-5 sm:p-6">
+    <section className="saas-card w-full flex flex-col p-5 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4 mb-5">
         <div>
           <h2 className="text-base sm:text-lg font-bold text-slate-900">
@@ -61,7 +61,7 @@ export function ReviewForm({
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-5">
+      <form onSubmit={handleSubmit} className="flex-1 flex flex-col space-y-5">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
             <label
@@ -197,7 +197,7 @@ export function ReviewForm({
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-crystal-600 px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-crystal-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-crystal-500 focus-visible:ring-offset-2 disabled:opacity-60 transition-all"
+          className="mt-auto inline-flex w-full items-center justify-center gap-2 rounded-xl bg-crystal-600 px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-crystal-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-crystal-500 focus-visible:ring-offset-2 disabled:opacity-60 transition-all"
         >
           <Send className="h-4 w-4" />
           {submitting
