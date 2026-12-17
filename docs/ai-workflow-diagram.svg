@@ -1,0 +1,40 @@
+<svg width="920" height="270" viewBox="0 0 920 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="920" height="270" rx="16" fill="#ffffff" />
+  <rect x="0.5" y="0.5" width="919" height="269" rx="15.5" stroke="#e2e8f0" />
+
+  <text x="28" y="34" fill="#0f172a" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">Three Embedded Groq AI Workflows — Human-in-the-Loop Design</text>
+  <text x="28" y="52" fill="#64748b" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11">AI coaches, synthesizes, and nudges without auto-scoring or hallucinating numeric trends</text>
+
+  <!-- Card 1 -->
+  <rect x="28" y="72" width="276" height="172" rx="12" fill="#f8fafc" stroke="#cbd5e1" />
+  <rect x="44" y="88" width="96" height="20" rx="10" fill="#e0e7ff" />
+  <text x="92" y="102" fill="#3730a3" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" text-anchor="middle">FEATURE 1 · MANAGER</text>
+  <text x="44" y="128" fill="#0f172a" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Review Feedback Polisher</text>
+  <text x="44" y="148" fill="#475569" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11">1. Manager enters 1-5 scores + rough note</text>
+  <text x="44" y="166" fill="#475569" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11">2. reviewAssistantService calls Groq JSON</text>
+  <text x="44" y="184" fill="#475569" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11">3. Editable preview + improvement bullets</text>
+  <text x="44" y="202" fill="#0284c7" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600">4. Saves comment + ai_polished_comment</text>
+  <text x="44" y="226" fill="#64748b" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10">Component: AiFeedbackAssistant.jsx</text>
+
+  <!-- Card 2 -->
+  <rect x="322" y="72" width="276" height="172" rx="12" fill="#f8fafc" stroke="#cbd5e1" />
+  <rect x="338" y="88" width="100" height="20" rx="10" fill="#dbeafe" />
+  <text x="388" y="102" fill="#1e40af" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" text-anchor="middle">FEATURE 2 · EMPLOYEE</text>
+  <text x="338" y="128" fill="#0f172a" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Growth &amp; Action Plan</text>
+  <text x="338" y="148" fill="#475569" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11">1. Reads up to 6 chronological check-ins</text>
+  <text x="338" y="166" fill="#475569" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11">2. growthPlanService builds 3 action steps</text>
+  <text x="338" y="184" fill="#475569" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11">3. Cached by employeeId::historySignature</text>
+  <text x="338" y="202" fill="#0284c7" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600">4. Manual "Regenerate Plan" refresh</text>
+  <text x="338" y="226" fill="#64748b" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10">Component: GrowthActionPlanCard.jsx</text>
+
+  <!-- Card 3 -->
+  <rect x="616" y="72" width="276" height="172" rx="12" fill="#f8fafc" stroke="#cbd5e1" />
+  <rect x="632" y="88" width="96" height="20" rx="10" fill="#fef3c7" />
+  <text x="680" y="102" fill="#92400e" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" text-anchor="middle">FEATURE 3 · MANAGER</text>
+  <text x="632" y="128" fill="#0f172a" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Anomaly / Burnout Nudges</text>
+  <text x="632" y="148" fill="#475569" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11">1. anomalyDetector.js flags trend drops</text>
+  <text x="632" y="166" fill="#475569" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11">2. burnoutAlertService crafts 1:1 prompts</text>
+  <text x="632" y="184" fill="#475569" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11">3. Non-alarmist, supportive check-in copy</text>
+  <text x="632" y="202" fill="#0284c7" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600">4. Links straight to Check-In or Timeline</text>
+  <text x="632" y="226" fill="#64748b" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10">Component: BurnoutAlertsPanel.jsx</text>
+</svg>

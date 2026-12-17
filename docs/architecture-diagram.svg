@@ -1,0 +1,61 @@
+<svg width="920" height="360" viewBox="0 0 920 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="920" height="360" rx="16" fill="#f8fafc" />
+  <rect x="0.5" y="0.5" width="919" height="359" rx="15.5" stroke="#e2e8f0" />
+
+  <!-- Header -->
+  <text x="28" y="34" fill="#0f172a" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">Crystal People (Lite) — System &amp; Persistence Architecture</text>
+  <text x="28" y="52" fill="#64748b" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11">React 18 (Vite, .jsx) + Domain Hooks &amp; Services + Supabase PostgreSQL + Groq AI</text>
+
+  <!-- Tier 1: UI & Pages -->
+  <rect x="28" y="74" width="248" height="202" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="44" y="98" fill="#0284c7" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="0.05em">PRESENTATION LAYER (.JSX)</text>
+  <rect x="44" y="112" width="216" height="44" rx="8" fill="#f0f9ff" stroke="#bae6fd" />
+  <text x="56" y="131" fill="#0f172a" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600">LoginPage.jsx</text>
+  <text x="56" y="147" fill="#475569" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10">Manager / 20 Employee Personas</text>
+  <rect x="44" y="166" width="216" height="44" rx="8" fill="#f0f9ff" stroke="#bae6fd" />
+  <text x="56" y="185" fill="#0f172a" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600">ManagerDashboardPage.jsx</text>
+  <text x="56" y="201" fill="#475569" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10">ReviewForm · Nudges · Paginated Directory</text>
+  <rect x="44" y="220" width="216" height="44" rx="8" fill="#eef2ff" stroke="#c7d2fe" />
+  <text x="56" y="239" fill="#0f172a" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600">EmployeeTimelinePage.jsx</text>
+  <text x="56" y="255" fill="#475569" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10">5-Month Trajectory · Growth Plan · Timeline</text>
+
+  <!-- Tier 2: Hooks & Services -->
+  <rect x="336" y="74" width="256" height="202" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="352" y="98" fill="#4f46e5" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="0.05em">HOOKS &amp; SERVICES (.JS)</text>
+  <rect x="352" y="112" width="224" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0" />
+  <text x="364" y="131" fill="#0f172a" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600">hooks/common &amp; reviewsService</text>
+  <text x="364" y="147" fill="#475569" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10">useAuthRole · useEmployees · useReviews</text>
+  <rect x="352" y="166" width="224" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0" />
+  <text x="364" y="185" fill="#0f172a" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600">hooks/manager &amp; employee</text>
+  <text x="364" y="201" fill="#475569" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10">Submission · Assistant · Burnout · Growth</text>
+  <rect x="352" y="220" width="224" height="44" rx="8" fill="#fffbeb" stroke="#fde68a" />
+  <text x="364" y="239" fill="#0f172a" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600">anomalyDetector.js + groqClient</text>
+  <text x="364" y="255" fill="#475569" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10">Deterministic Rules + JSON-Mode Retries</text>
+
+  <!-- Tier 3: External Backends -->
+  <rect x="652" y="74" width="240" height="94" rx="12" fill="#ffffff" stroke="#86efac" stroke-width="1.4" />
+  <text x="668" y="98" fill="#059669" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="0.05em">SUPABASE POSTGRESQL</text>
+  <text x="668" y="120" fill="#0f172a" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600">monthly_reviews &amp; employees</text>
+  <text x="668" y="138" fill="#475569" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10">Unique upsert (employee_id, review_month)</text>
+  <text x="668" y="154" fill="#475569" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10">Prototype RLS for anon / authenticated</text>
+
+  <rect x="652" y="182" width="240" height="94" rx="12" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.4" />
+  <text x="668" y="206" fill="#4f46e5" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="0.05em">GROQ INFERENCE API</text>
+  <text x="668" y="228" fill="#0f172a" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600">llama-3.3-70b-versatile</text>
+  <text x="668" y="246" fill="#475569" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10">1. Review Polish  2. Growth Action Plan</text>
+  <text x="668" y="262" fill="#475569" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10">3. Empathetic 1:1 Burnout Nudges</text>
+
+  <!-- Fallback Bar -->
+  <rect x="336" y="294" width="556" height="44" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-dasharray="5 4" />
+  <text x="354" y="314" fill="#92400e" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700">GRACEFUL OFFLINE / NO-KEY FALLBACKS</text>
+  <text x="354" y="329" fill="#78350f" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10">reviewsApi.js -> localStorage (crystal_people_reviews_v1)  |  AI Services -> Local rule-based drafts &amp; cached plans</text>
+
+  <!-- Arrows -->
+  <path d="M276 175H330" stroke="#0284c7" stroke-width="2" stroke-linecap="round" />
+  <path d="M324 170L332 175L324 180" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M592 126H646" stroke="#059669" stroke-width="2" stroke-linecap="round" />
+  <path d="M640 121L648 126L640 131" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M592 229H646" stroke="#4f46e5" stroke-width="2" stroke-linecap="round" />
+  <path d="M640 224L648 229L640 234" stroke="#4f46e5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M464 276V290" stroke="#d97706" stroke-width="1.6" stroke-dasharray="3 3" />
+</svg>
